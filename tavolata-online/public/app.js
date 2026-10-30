@@ -88,18 +88,11 @@ function modal(html, btns) {
 const myName = () => $('#name').value.trim();
 
 /* ---------- pubblicità ---------- */
-let adsLoaded = false;
 function fillAds() {
   document.querySelectorAll('.ad').forEach(el => {
     if (el.dataset.filled || el.offsetParent === null) return;
     const slot = (CFG.slots || {})[el.dataset.slot];
     if (CFG.adsenseClient && slot) {
-      if (!adsLoaded) {
-        adsLoaded = true;
-        const s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';
-        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CFG.adsenseClient);
-        document.head.appendChild(s);
-      }
       const banner = el.classList.contains('ad-banner');
       el.innerHTML = `<ins class="adsbygoogle" style="display:${banner ? 'inline-block;width:320px;height:50px' : 'block'}" data-ad-client="${esc(CFG.adsenseClient)}" data-ad-slot="${esc(slot)}"${banner ? '' : ' data-ad-format="auto" data-full-width-responsive="true"'}></ins>`;
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
