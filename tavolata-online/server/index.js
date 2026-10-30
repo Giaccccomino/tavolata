@@ -18,6 +18,9 @@ const CFG = {
   },
   contact: process.env.CONTACT_EMAIL || '',
 };
+const ADS_HEAD = CFG.adsenseClient
+  ? `<meta name="google-adsense-account" content="${CFG.adsenseClient}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(CFG.adsenseClient)}" crossorigin="anonymous"></script>\n`
+  : '';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml' };
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
 
@@ -47,6 +50,10 @@ const server = http.createServer((req, res) => {
     }
     const ext = path.extname(file);
     res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600', ...SEC });
+    if (ext === '.html' && CFG.adsenseClient) {
+      // codice AdSense nel <head> di ogni pagina: serve per la verifica del sito e per il banner dei cookie
+      return fs.readFile(file, 'utf8', (e, html) => res.end(e ? '' : html.replace('</head>', ADS_HEAD + '</head>')));
+    }
     fs.createReadStream(file).pipe(res);
   });
 });
