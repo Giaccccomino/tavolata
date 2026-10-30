@@ -9,6 +9,8 @@
 <meta property="og:title" content="Tavolata — giochi di carte italiani online">
 <meta property="og:description" content="Briscola a 5, Scopa in coppia, Rubamazzo: crea un tavolo e manda il link agli amici.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://tavolataonline.it/">
+<link rel="canonical" href="https://tavolataonline.it/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/style.css">
@@ -25,6 +27,9 @@
   </div>
 
   <label class="field"><span>Il tuo nome</span><input id="name" maxlength="16" placeholder="Come ti chiami?" autocomplete="nickname"></label>
+
+  <h3 class="sec">Le tue carte</h3>
+  <div id="home-decks"></div>
 
   <h3 class="sec">Scegli il gioco e quanti siete</h3>
   <div class="gpick" id="gpick"></div>
@@ -68,7 +73,7 @@
 
 <!-- PARTITA -->
 <main class="wrap game" id="s-game" hidden>
-  <header class="gh"><button class="ghost" id="g-leave">‹ Esci</button><div class="ttl"><b id="g-title"></b><small id="g-sub"></small></div><button class="ghost" id="g-rules">Regole</button></header>
+  <header class="gh"><button class="ghost" id="g-leave">‹ Esci</button><div class="ttl"><b id="g-title"></b><small id="g-sub"></small></div><button class="ghost" id="g-rules">Regole · Carte</button></header>
   <div id="g-players" class="players"></div>
   <div id="g-table" class="tbl"></div>
   <div id="g-msg" class="msg"></div>

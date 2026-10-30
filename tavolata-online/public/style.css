@@ -18,7 +18,7 @@ input{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:var(
 .s0{--sc:#a8740a}.s1{--sc:#b3261e}.s2{--sc:#1f4f99}.s3{--sc:#2b6e2f}
 
 /* carte */
-.card{width:var(--cw);height:var(--ch);background:var(--cream);border-radius:9px;position:relative;flex:0 0 auto;border:1px solid #e3d7bb;color:var(--sc);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.28);transition:transform .15s;user-select:none;-webkit-user-select:none}
+.card{--paper:#fbf6ea;width:var(--cw);height:var(--ch);background:var(--paper);border-radius:9px;position:relative;flex:0 0 auto;border:1px solid #e3d7bb;color:var(--sc);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.28);transition:transform .15s;user-select:none;-webkit-user-select:none}
 .card .cr{position:absolute;font:700 16px/1 Georgia,serif;color:var(--sc)}
 .card .tl{top:6px;left:6px}.card .br{bottom:6px;right:6px;transform:rotate(180deg)}
 .card .pip{width:56%}.card .pip svg{width:100%;height:auto;display:block}
@@ -41,7 +41,7 @@ input{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:var(
 /* home */
 .hero{text-align:center;padding:22px 0 14px}
 .fan{height:120px;position:relative;margin:0 auto 12px;width:200px}
-.fan .card{position:absolute;left:70px;top:8px;transform-origin:50% 120%}
+
 .hero p{opacity:.88;margin-top:6px;line-height:1.4}
 .field{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .field span{font-size:13px;opacity:.8}
@@ -113,7 +113,7 @@ input{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:var(
 .tp{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;max-width:64px;text-align:center}
 .tp small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:64px}
 .tp.win .card{outline:3px solid var(--gold)}
-.ms{display:inline-flex;align-items:center;justify-content:center;background:var(--cream);border-radius:6px;padding:2px;color:var(--sc);width:22px;height:22px;vertical-align:middle}
+.ms{--paper:#fbf6ea;display:inline-flex;align-items:center;justify-content:center;background:var(--paper);border-radius:6px;padding:2px;color:var(--sc);width:22px;height:22px;vertical-align:middle}
 .ms svg{width:16px;height:16px}
 .infobar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13px;background:rgba(0,0,0,.2);border-radius:10px;padding:6px 10px;align-items:center}
 .infobar b{color:var(--gold)}
@@ -156,3 +156,27 @@ input{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:var(
 .st tr.w td{color:#1f7a3f;font-weight:800}
 .st tr.tot td{font-weight:800}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw;text-align:center}
+
+/* mazzi regionali */
+.card.dk-piacentine{--paper:#fff;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px #b3261e,0 2px 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.28)}
+.card.dk-siciliane{--paper:#fff3d6;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px #24527a,inset 0 0 0 6px var(--paper),inset 0 0 0 7px #24527a,0 2px 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.28)}
+.card.dk-trevisane{--paper:#fffdf7;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px #b8860b,0 2px 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.28)}
+.card.dk-bergamasche{--paper:#fbfaf3;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px #2e7d32,0 2px 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.28)}
+.card.xs[class*="dk-"]{box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--sc),0 1px 3px rgba(0,0,0,.3)}
+.card.xs.dk-napoletane{box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.card.back.dk-piacentine{background:repeating-conic-gradient(#2a4f9a 0 25%,#3b66b8 0 50%) 0 0/12px 12px}
+.card.back.dk-siciliane{background:repeating-linear-gradient(45deg,#1f5e3b 0 6px,#2f7a50 6px 12px);border-color:#fff3d6}
+.card.back.dk-trevisane{background:repeating-linear-gradient(60deg,#1e5aa8 0 5px,#fffdf7 5px 7px,#c0392b 7px 12px)}
+.card.back.dk-bergamasche{background:repeating-linear-gradient(-45deg,#2e7d32 0 6px,#3f9a44 6px 12px)}
+.card.dk-piacentine .fg,.card.dk-trevisane .fg,.card.dk-bergamasche .fg,.card.dk-siciliane .fg{font-family:Georgia,serif;text-transform:none;letter-spacing:0;font-style:italic}
+.decks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:4px 2px 6px}
+.decks::-webkit-scrollbar{display:none}
+.dk{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:#f4efe2;border:2px solid transparent;border-radius:14px;padding:10px 10px 8px;font-weight:600;font-size:13px}
+.dk.on{border-color:var(--gold);background:rgba(255,255,255,.16)}
+.dk .dkp{display:flex}
+.dk .dkp .card{margin-left:-10px}.dk .dkp .card:first-child{margin-left:0}
+.box .decks .dk{background:#efe7d2;color:var(--ink)}
+.box .decks .dk.on{border-color:#b8860b;background:#fff6dd}
+.card[class*="dk-"]:not(.dk-napoletane):not(.xs) .tl{top:9px;left:9px}
+.card[class*="dk-"]:not(.dk-napoletane):not(.xs) .br{bottom:9px;right:9px}
+.card.sm[class*="dk-"]:not(.dk-napoletane) .tl{top:7px;left:7px}

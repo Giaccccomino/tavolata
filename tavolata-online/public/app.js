@@ -17,20 +17,43 @@ const nLabel = (g, n) => (g === 'briscola' && n === 5 ? '5 · chiamata' : g === 
 
 /* ---------- carte ---------- */
 const SUITS = ['Denari', 'Coppe', 'Spade', 'Bastoni'];
-const ICONS = [
-  '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="currentColor"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#fbf6ea" stroke-width="2"/><path d="M20 12.5l2.3 4.8 5.2.6-3.9 3.6 1.1 5.2L20 24.1l-4.7 2.6 1.1-5.2-3.9-3.6 5.2-.6z" fill="#fbf6ea"/></svg>',
-  '<svg viewBox="0 0 40 40"><path d="M7 5h26c0 11-5.5 17-13 17S7 16 7 5z" fill="currentColor"/><rect x="18" y="21" width="4" height="9" fill="currentColor"/><rect x="11" y="30" width="18" height="5" rx="2.5" fill="currentColor"/><path d="M11.5 9.5h17" stroke="#fbf6ea" stroke-width="2" stroke-linecap="round"/></svg>',
-  '<svg viewBox="0 0 40 40"><path d="M20 1l4 6v20h-8V7z" fill="currentColor"/><path d="M20 6v19" stroke="#fbf6ea" stroke-width="1.5"/><rect x="9" y="27" width="22" height="4" rx="2" fill="currentColor"/><rect x="18" y="31" width="4" height="5" fill="currentColor"/><circle cx="20" cy="37.3" r="2.5" fill="currentColor"/></svg>',
-  '<svg viewBox="0 0 40 40"><path d="M15 3c5-2 11 0 11 5l-2 27c-.2 3-6.8 3-7 0z" fill="currentColor"/><circle cx="13.6" cy="14" r="2.6" fill="currentColor"/><circle cx="26.6" cy="20" r="2.6" fill="currentColor"/><circle cx="15.4" cy="27" r="2.3" fill="currentColor"/><path d="M19.5 8c1 6 1.2 14 1 24" stroke="#fbf6ea" stroke-width="1.5" fill="none"/></svg>'];
-const RL = v => (v === 1 ? 'A' : v === 8 ? 'F' : v === 9 ? 'C' : v === 10 ? 'R' : String(v));
+/* Icone dei semi disegnate da zero, in più varianti regionali. currentColor = colore del seme,
+   var(--sc2) = colore secondario, var(--paper) = colore della carta. */
+const SVG = b => `<svg viewBox="0 0 40 40">${b}</svg>`;
+const rays = (n, r1, r2) => { let d = ''; for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI, b = a + Math.PI / n, c = a - Math.PI / n; d += `M${20 + r1 * Math.cos(c)} ${20 + r1 * Math.sin(c)}L${20 + r2 * Math.cos(a)} ${20 + r2 * Math.sin(a)}L${20 + r1 * Math.cos(b)} ${20 + r1 * Math.sin(b)}Z`; } return d; };
+const IC = {
+  denStella: SVG('<circle cx="20" cy="20" r="16" fill="currentColor"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="var(--paper)" stroke-width="2"/><path d="M20 12.5l2.3 4.8 5.2.6-3.9 3.6 1.1 5.2L20 24.1l-4.7 2.6 1.1-5.2-3.9-3.6 5.2-.6z" fill="var(--paper)"/>'),
+  denRosa: SVG('<circle cx="20" cy="20" r="17" fill="currentColor"/><circle cx="20" cy="20" r="13" fill="none" stroke="var(--sc2)" stroke-width="2"/><g fill="var(--sc2)"><ellipse cx="20" cy="13.5" rx="3" ry="5"/><ellipse cx="20" cy="26.5" rx="3" ry="5"/><ellipse cx="13.5" cy="20" rx="5" ry="3"/><ellipse cx="26.5" cy="20" rx="5" ry="3"/></g><circle cx="20" cy="20" r="3.2" fill="var(--paper)"/>'),
+  denSole: SVG(`<path d="${rays(16, 13, 19)}" fill="var(--sc2)"/><circle cx="20" cy="20" r="13.5" fill="currentColor"/><circle cx="20" cy="20" r="9" fill="none" stroke="var(--paper)" stroke-width="1.6"/><circle cx="20" cy="20" r="4" fill="var(--sc2)"/>`),
+  coppaNap: SVG('<path d="M7 5h26c0 11-5.5 17-13 17S7 16 7 5z" fill="currentColor"/><rect x="18" y="21" width="4" height="9" fill="currentColor"/><rect x="11" y="30" width="18" height="5" rx="2.5" fill="currentColor"/><path d="M11.5 9.5h17" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/>'),
+  calice: SVG('<path d="M10 3h20l-2.5 13c-1 5-4 7.5-7.5 7.5S13.5 21 12.5 16z" fill="currentColor"/><path d="M11 7h18" stroke="var(--sc2)" stroke-width="2.4"/><rect x="18.3" y="23" width="3.4" height="8" fill="currentColor"/><circle cx="20" cy="26.5" r="2.6" fill="var(--sc2)"/><ellipse cx="20" cy="34" rx="9" ry="3.2" fill="currentColor"/>'),
+  anfora: SVG('<path d="M9 7h22c0 9-4.5 15-11 15S9 16 9 7z" fill="currentColor"/><path d="M9 9c-5 0-6 7 1 9M31 9c5 0 6 7-1 9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 11h16" stroke="var(--sc2)" stroke-width="2"/><rect x="18" y="21" width="4" height="8" fill="currentColor"/><path d="M11 36l4-7h10l4 7z" fill="currentColor"/>'),
+  spadaDritta: SVG('<path d="M20 1l4 6v20h-8V7z" fill="currentColor"/><path d="M20 6v19" stroke="var(--paper)" stroke-width="1.5"/><rect x="9" y="27" width="22" height="4" rx="2" fill="var(--sc2)"/><rect x="18" y="31" width="4" height="5" fill="currentColor"/><circle cx="20" cy="37.3" r="2.5" fill="var(--sc2)"/>'),
+  scimitarra: SVG('<path d="M27 1c-10 7-14 16-12.5 26l4.5.6C18 18 21.5 9.5 27 1z" fill="currentColor"/><path d="M24.5 5c-6 5.5-8.5 12-8.3 20" stroke="var(--paper)" stroke-width="1.2" fill="none"/><rect x="8.5" y="26.2" width="20" height="3.6" rx="1.8" transform="rotate(8 18.5 28)" fill="var(--sc2)"/><rect x="15.4" y="30" width="3.6" height="6" transform="rotate(8 17 33)" fill="currentColor"/><circle cx="16.2" cy="37.6" r="2.3" fill="var(--sc2)"/>'),
+  clava: SVG('<path d="M15 3c5-2 11 0 11 5l-2 27c-.2 3-6.8 3-7 0z" fill="currentColor"/><circle cx="13.6" cy="14" r="2.6" fill="currentColor"/><circle cx="26.6" cy="20" r="2.6" fill="currentColor"/><circle cx="15.4" cy="27" r="2.3" fill="currentColor"/><path d="M19.5 8c1 6 1.2 14 1 24" stroke="var(--paper)" stroke-width="1.5" fill="none"/>'),
+  bastone: SVG('<path d="M16.8 5h6.4l-1 31.5h-4.4z" fill="currentColor"/><circle cx="20" cy="4.5" r="4" fill="var(--sc2)"/><g fill="var(--sc2)"><rect x="16.6" y="12" width="6.8" height="2.4" rx="1"/><rect x="16.9" y="21" width="6.2" height="2.4" rx="1"/><rect x="17.2" y="30" width="5.6" height="2.4" rx="1"/></g>'),
+};
+/* Mazzi: icone, colori dei semi [principale, secondario], indici e nome */
+const DECKS = {
+  napoletane: { n: 'Napoletane', icons: ['denStella', 'coppaNap', 'spadaDritta', 'clava'], col: [['#a8740a', '#a8740a'], ['#b3261e', '#b3261e'], ['#1f4f99', '#1f4f99'], ['#2b6e2f', '#2b6e2f']], idx: 'lettere' },
+  piacentine: { n: 'Piacentine', icons: ['denRosa', 'calice', 'scimitarra', 'bastone'], col: [['#c79317', '#b3261e'], ['#b3261e', '#c79317'], ['#2a4f9a', '#c79317'], ['#b3261e', '#2a4f9a']], idx: 'numeri' },
+  siciliane: { n: 'Siciliane', icons: ['denSole', 'anfora', 'spadaDritta', 'clava'], col: [['#c98500', '#8e1f2c'], ['#8e1f2c', '#c98500'], ['#24527a', '#c98500'], ['#6b4423', '#c98500']], idx: 'numeri' },
+  trevisane: { n: 'Trevisane', icons: ['denRosa', 'calice', 'scimitarra', 'bastone'], col: [['#b8860b', '#1e5aa8'], ['#1e5aa8', '#b8860b'], ['#1e5aa8', '#c0392b'], ['#c0392b', '#1e5aa8']], idx: 'numeri' },
+  bergamasche: { n: 'Bergamasche', icons: ['denSole', 'calice', 'scimitarra', 'bastone'], col: [['#b07c10', '#2e7d32'], ['#2e7d32', '#b07c10'], ['#37474f', '#b07c10'], ['#6d4c2f', '#2e7d32']], idx: 'numeri' },
+};
+let DECK = DECKS[store.get('tav_deck')] ? store.get('tav_deck') : 'napoletane';
+const D = () => DECKS[DECK];
+const RL = v => (D().idx === 'numeri' ? String(v) : v === 1 ? 'A' : v === 8 ? 'F' : v === 9 ? 'C' : v === 10 ? 'R' : String(v));
 const NM = v => ({ 1: 'Asso', 8: 'Fante', 9: 'Cavallo', 10: 'Re' })[v] || String(v);
 const cname = c => `${NM(c.v)} di ${SUITS[c.s]}`;
+const suitIcon = s => IC[D().icons[s]];
+const suitStyle = s => `--sc:${D().col[s][0]};--sc2:${D().col[s][1]}`;
 function cardHTML(c, cls = '') {
   if (!c) return '';
-  return `<div class="card s${c.s} ${cls}" data-id="${c.id}"><span class="cr tl">${RL(c.v)}</span><div class="pip">${ICONS[c.s]}</div>${c.v >= 8 ? `<span class="fg">${NM(c.v)}</span>` : ''}<span class="cr br">${RL(c.v)}</span></div>`;
+  return `<div class="card dk-${DECK} s${c.s} ${cls}" style="${suitStyle(c.s)}" data-id="${c.id}"><span class="cr tl">${RL(c.v)}</span><div class="pip">${suitIcon(c.s)}</div>${c.v >= 8 ? `<span class="fg">${NM(c.v)}</span>` : ''}<span class="cr br">${RL(c.v)}</span></div>`;
 }
-const backHTML = (cls = '') => `<div class="card back ${cls}"></div>`;
-const miniSuit = s => `<span class="ms s${s}">${ICONS[s]}</span>`;
+const backHTML = (cls = '') => `<div class="card back dk-${DECK} ${cls}"></div>`;
+const miniSuit = s => `<span class="ms dk-${DECK}" style="${suitStyle(s)}">${suitIcon(s)}</span>`;
 const xsList = a => a.map(x => cardHTML(x, 'xs')).join('');
 const fmt7 = x => (x < 1 ? '½' : x % 1 ? `${Math.floor(x)}½` : String(x));
 
@@ -108,10 +131,32 @@ let pick = { game: store.get('tav_game') || 'briscola', n: +(store.get('tav_n') 
 if (!GAMES[pick.game]) pick = { game: 'briscola', n: 2 };
 $('#name').value = store.get('tav_name') || '';
 $('#name').addEventListener('input', () => store.set('tav_name', myName()));
-$('#fan').innerHTML = [{ s: 0, v: 1 }, { s: 1, v: 7 }, { s: 2, v: 10 }, { s: 3, v: 3 }]
-  .map((c, i) => cardHTML({ ...c, id: -1 }).replace('class="card', `style="transform:rotate(${-24 + i * 16}deg)" class="card`)).join('');
+function renderFan() {
+  $('#fan').innerHTML = [{ s: 0, v: 1 }, { s: 1, v: 7 }, { s: 2, v: 10 }, { s: 3, v: 3 }]
+    .map((c, i) => `<div style="position:absolute;left:70px;top:8px;transform-origin:50% 120%;transform:rotate(${-24 + i * 16}deg)">${cardHTML({ ...c, id: -1 })}</div>`).join('');
+}
+/* scelta del mazzo (solo grafica, vale per questo dispositivo) */
+function deckPicker() {
+  const cur = DECK, html = Object.entries(DECKS).map(([k, d]) => {
+    DECK = k;
+    const prev = [{ s: 0, v: 1 }, { s: 1, v: 3 }, { s: 2, v: 10 }, { s: 3, v: 7 }].map(c => cardHTML({ ...c, id: -1 }, 'xs')).join('');
+    DECK = cur;
+    return `<button class="dk ${k === cur ? 'on' : ''}" data-deck="${k}"><span class="dkp">${prev}</span><b>${d.n}</b></button>`;
+  }).join('');
+  return `<div class="decks">${html}</div>`;
+}
+function setDeck(k) {
+  if (!DECKS[k]) return;
+  DECK = k; store.set('tav_deck', k);
+  renderFan(); renderHome();
+  document.querySelectorAll('.decks').forEach(el => { el.outerHTML = deckPicker(); });
+  if (ST && ST.view && !$('#s-game').hidden) renderGame();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-deck]'); if (b) setDeck(b.dataset.deck); });
+renderFan();
 
 function renderHome() {
+  if (!$('#home-decks .decks')) $('#home-decks').innerHTML = deckPicker();
   const g = GAMES[pick.game]; if (pick.n < g.min || pick.n > g.max) pick.n = g.min === 1 ? 2 : g.min;
   $('#gpick').innerHTML = Object.entries(GAMES).map(([k, G], i) => {
     const ns = []; for (let n = G.min; n <= G.max; n++) ns.push(n);
@@ -375,7 +420,7 @@ const RULES = {
     <p>A fine partita le carte rimaste in tavola vanno a chi ha preso per ultimo. Vince chi ha più carte. Si gioca da 2 a 5, ognuno per sé.</p>`,
   settemezzo: `<h2>Sette e mezzo</h2><p>Tutti giocano contro il banco. Le carte da Asso a 7 valgono il loro numero, le figure valgono <b>mezzo punto</b>. Chiedi carte per avvicinarti a 7½ senza superarlo, altrimenti hai sballato. Quando tutti hanno finito, il banco pesca finché non arriva almeno a 5½. Batti il banco se gli arrivi più vicino; a parità vince il banco. Partita da 8 mani: vince chi ne vince di più.</p>`,
 };
-function showRules() { if (ST) modal(RULES[ST.room.game]); }
+function showRules() { if (ST) modal(RULES[ST.room.game] + '<h3>Le tue carte</h3>' + deckPicker()); }
 $('#g-rules').onclick = showRules; $('#lb-rules').onclick = showRules;
 
 connect();
