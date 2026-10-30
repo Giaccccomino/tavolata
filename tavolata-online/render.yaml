@@ -1,0 +1,19 @@
+# Deploy con un clic su Render (Blueprint). Il piano "starter" resta sempre acceso.
+services:
+  - type: web
+    name: tavolata
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: echo "nessuna dipendenza da installare"
+    startCommand: node server/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: ADSENSE_CLIENT
+        sync: false
+      - key: AD_SLOT_HOME
+        sync: false
+      - key: AD_SLOT_LOBBY
+        sync: false
+      - key: AD_SLOT_GAME
+        sync: false

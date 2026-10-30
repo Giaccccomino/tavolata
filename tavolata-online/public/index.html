@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tavolata — Briscola, Scopa e Rubamazzo online con gli amici</title>
+<meta name="description" content="Gioca gratis a Briscola (anche a 5, chiamata), Scopa, Rubamazzo e Sette e mezzo con le carte napoletane. Online con gli amici fino a 5 giocatori o contro il computer. Senza registrazione.">
+<meta name="theme-color" content="#1f5e3b">
+<meta property="og:title" content="Tavolata — giochi di carte italiani online">
+<meta property="og:description" content="Briscola a 5, Scopa in coppia, Rubamazzo: crea un tavolo e manda il link agli amici.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script src="/config.js"></script>
+</head>
+<body>
+
+<!-- HOME -->
+<main class="wrap" id="s-home">
+  <div class="hero">
+    <div class="fan" id="fan"></div>
+    <h1>Tavolata</h1>
+    <p>Briscola, Scopa, Rubamazzo e Sette e mezzo.<br>Online con gli amici fino a 5, o contro il computer.</p>
+  </div>
+
+  <label class="field"><span>Il tuo nome</span><input id="name" maxlength="16" placeholder="Come ti chiami?" autocomplete="nickname"></label>
+
+  <h3 class="sec">Scegli il gioco e quanti siete</h3>
+  <div class="gpick" id="gpick"></div>
+
+  <div class="actions">
+    <button id="btn-create">Crea un tavolo con gli amici</button>
+    <button id="btn-quick" class="alt">Gioca subito contro il computer</button>
+    <label class="chk"><input type="checkbox" id="pub"> Rendi il tavolo pubblico (chiunque può entrare)</label>
+  </div>
+
+  <div class="join">
+    <input id="code" placeholder="CODICE" maxlength="4" autocapitalize="characters" autocomplete="off">
+    <button id="btn-join" class="alt">Entra al tavolo</button>
+  </div>
+
+  <h3 class="sec">Tavoli pubblici aperti</h3>
+  <div id="publist" class="publist"></div>
+
+  <div class="ad" id="ad-home" data-slot="home"></div>
+
+  <footer class="foot">
+    Gioco gratuito per puro divertimento: nessuna scommessa, nessun soldo vero.<br>
+    <a href="/privacy.html">Privacy e cookie</a> · <span id="online"></span>
+  </footer>
+</main>
+
+<!-- SALA D'ATTESA -->
+<main class="wrap" id="s-lobby" hidden>
+  <header class="gh"><button class="ghost" id="lb-leave">‹ Esci</button><b id="lb-title"></b><button class="ghost" id="lb-rules">Regole</button></header>
+  <div class="codebox">
+    <small>Codice del tavolo</small>
+    <div class="code" id="lb-code"></div>
+    <div class="share"><button id="lb-share">Invita amici</button><button id="lb-copy" class="alt">Copia link</button></div>
+    <small id="lb-link" class="link"></small>
+  </div>
+  <div id="lb-teams" class="note2"></div>
+  <div id="lb-seats" class="seats"></div>
+  <div id="lb-actions" class="actions"></div>
+  <div class="ad" id="ad-lobby" data-slot="lobby"></div>
+</main>
+
+<!-- PARTITA -->
+<main class="wrap game" id="s-game" hidden>
+  <header class="gh"><button class="ghost" id="g-leave">‹ Esci</button><div class="ttl"><b id="g-title"></b><small id="g-sub"></small></div><button class="ghost" id="g-rules">Regole</button></header>
+  <div id="g-players" class="players"></div>
+  <div id="g-table" class="tbl"></div>
+  <div id="g-msg" class="msg"></div>
+  <div id="g-hand" class="row hand"></div>
+  <div id="g-ctl" class="ctl"></div>
+  <div class="emotes" id="g-emotes"></div>
+  <div class="ad ad-banner" id="ad-game" data-slot="game"></div>
+</main>
+
+<div class="ov" id="ov-sum" hidden><div class="box"><div id="sum-body"></div><div class="btns" id="sum-btns"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
