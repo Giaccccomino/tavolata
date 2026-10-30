@@ -3,6 +3,7 @@ services:
   - type: web
     name: tavolata
     runtime: node
+    rootDir: tavolata-online
     plan: starter
     region: frankfurt
     buildCommand: echo "nessuna dipendenza da installare"
