@@ -180,3 +180,10 @@ input{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:var(
 .card[class*="dk-"]:not(.dk-napoletane):not(.xs) .tl{top:9px;left:9px}
 .card[class*="dk-"]:not(.dk-napoletane):not(.xs) .br{bottom:9px;right:9px}
 .card.sm[class*="dk-"]:not(.dk-napoletane) .tl{top:7px;left:7px}
+
+/* disegni delle carte */
+.card .art{position:absolute;left:13%;right:13%;top:12%;bottom:12%;display:flex;align-items:center;justify-content:center}
+.card .art svg{width:100%;height:100%;display:block;overflow:visible}
+.card[class*="dk-"]:not(.dk-napoletane) .art{left:15%;right:15%;top:14%;bottom:14%}
+.card .cr{z-index:1}
+.card.sm .art{left:11%;right:11%;top:13%;bottom:9%}

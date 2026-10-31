@@ -48,9 +48,88 @@ const NM = v => ({ 1: 'Asso', 8: 'Fante', 9: 'Cavallo', 10: 'Re' })[v] || String
 const cname = c => `${NM(c.v)} di ${SUITS[c.s]}`;
 const suitIcon = s => IC[D().icons[s]];
 const suitStyle = s => `--sc:${D().col[s][0]};--sc2:${D().col[s][1]}`;
+/* ---- disegni delle carte (originali): semi disposti come nelle carte vere e figure illustrate ---- */
+const place = (icon, x, y, size, rot = 0) => {
+  const svg = icon.replace('<svg viewBox="0 0 40 40">', `<svg x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" viewBox="0 0 40 40">`);
+  return rot ? `<g transform="rotate(${rot} ${x} ${y})">${svg}</g>` : svg;
+};
+const PIPS = {
+  1: [[30, 45, 42]],
+  2: [[30, 22, 26], [30, 68, 26]],
+  3: [[30, 16, 22], [30, 45, 22], [30, 74, 22]],
+  4: [[17, 22, 22], [43, 22, 22], [17, 68, 22], [43, 68, 22]],
+  5: [[17, 18, 20], [43, 18, 20], [30, 45, 20], [17, 72, 20], [43, 72, 20]],
+  6: [[17, 16, 19], [43, 16, 19], [17, 45, 19], [43, 45, 19], [17, 74, 19], [43, 74, 19]],
+  7: [[17, 14, 18], [43, 14, 18], [30, 30, 18], [17, 47, 18], [43, 47, 18], [17, 75, 18], [43, 75, 18]],
+};
+function pipsArt(c) {
+  const ic = suitIcon(c.s);
+  // spade e bastoni leggermente inclinati come nei mazzi tradizionali
+  const tilt = c.s >= 2 && c.v > 1 ? 1 : 0;
+  const k = c.s >= 2 ? (c.v === 1 ? 1.5 : 1.4) : 1;
+  return `<svg viewBox="0 0 60 90">${PIPS[c.v].map(([x, y, z], i) => place(ic, x, y, z * k, tilt ? (i % 2 ? 14 : -14) : 0)).join('')}</svg>`;
+}
+const SKIN = '#f2cfac', INK = '#2a1d12', GOLD = '#d9a72b';
+function figureArt(c) {
+  const ic = suitIcon(c.s), k = c.s >= 2 ? 1.45 : 1.15;
+  const st = `stroke="${INK}" stroke-width="1" stroke-linejoin="round"`;
+  if (c.v === 10) { // Re in piedi con mantello, corona, scettro e il seme in mano
+    return `<svg viewBox="0 0 60 90">
+      <path d="M17 34 Q30 27 43 34 L51 88 H9 Z" fill="var(--sc)" ${st}/>
+      <path d="M24 34 H36 L38 88 H22 Z" fill="#efe6cf" ${st}/>
+      ${[45, 55, 65, 75].map(y => `<circle cx="27" cy="${y}" r=".9" fill="${INK}"/><circle cx="33" cy="${y + 5}" r=".9" fill="${INK}"/>`).join('')}
+      <path d="M17 34 Q30 40 43 34" fill="none" stroke="#efe6cf" stroke-width="3.5"/>
+      <line x1="11" y1="26" x2="13" y2="70" stroke="${GOLD}" stroke-width="2.2"/><circle cx="11" cy="25" r="2.6" fill="${GOLD}" ${st}/>
+      <path d="M18 38 Q13 46 13 52" fill="none" stroke="var(--sc)" stroke-width="5" stroke-linecap="round"/><circle cx="13" cy="52" r="2.4" fill="${SKIN}" ${st}/>
+      <circle cx="30" cy="21" r="7.5" fill="${SKIN}" ${st}/>
+      <path d="M23 23 Q30 34 37 23 Q34 27 30 27 Q26 27 23 23Z" fill="#7a4a24" ${st}/>
+      <circle cx="27.3" cy="20" r=".9" fill="${INK}"/><circle cx="32.7" cy="20" r=".9" fill="${INK}"/>
+      <path d="M22 15 L23 7 L26.5 11.5 L30 5 L33.5 11.5 L37 7 L38 15 Z" fill="${GOLD}" ${st}/>
+      <path d="M42 38 Q48 42 47 48" fill="none" stroke="var(--sc)" stroke-width="5" stroke-linecap="round"/><circle cx="47" cy="49" r="2.4" fill="${SKIN}" ${st}/>
+      ${place(ic, 47, 42, 17 * k)}
+    </svg>`;
+  }
+  if (c.v === 9) { // Cavallo: cavaliere a cavallo che alza il seme
+    return `<svg viewBox="0 0 60 90">
+      <path d="M12 60 Q6 70 9 80" fill="none" stroke="#c9b48f" stroke-width="3" stroke-linecap="round"/>
+      ${[[17, 64], [23, 66], [37, 66], [43, 64]].map(([x, y]) => `<rect x="${x - 1.8}" y="${y}" width="3.6" height="19" rx="1.5" fill="#ece4d2" ${st}/>`).join('')}
+      <ellipse cx="30" cy="62" rx="19" ry="10" fill="#ece4d2" ${st}/>
+      <path d="M42 58 Q47 46 47 38 L54 41 Q55 47 50 50 Q48 57 47 63 Z" fill="#ece4d2" ${st}/>
+      <path d="M45 37 L48 33 L50 38" fill="#ece4d2" ${st}/><circle cx="50.5" cy="42" r=".9" fill="${INK}"/>
+      <path d="M45 40 Q43 48 42 56" fill="none" stroke="#c9b48f" stroke-width="2.4"/>
+      <path d="M20 54 H40 L38 70 H22 Z" fill="var(--sc)" ${st}/><path d="M20 66 H40" stroke="${GOLD}" stroke-width="2"/>
+      <path d="M27 54 L26 68 L22 72" fill="none" stroke="#2f3b52" stroke-width="4" stroke-linecap="round"/>
+      <path d="M25 34 H35 L36 55 H24 Z" fill="var(--sc)" ${st}/><path d="M24 46 H36" stroke="${GOLD}" stroke-width="1.8"/>
+      <circle cx="30" cy="27" r="6" fill="${SKIN}" ${st}/>
+      <path d="M23.5 26 Q24 18 30 18 Q36 18 36.5 26 Q33 22.5 30 22.5 Q27 22.5 23.5 26Z" fill="${GOLD}" ${st}/>
+      <circle cx="28" cy="27" r=".8" fill="${INK}"/><circle cx="32" cy="27" r=".8" fill="${INK}"/>
+      <path d="M26 37 Q18 32 15 24" fill="none" stroke="var(--sc)" stroke-width="4.5" stroke-linecap="round"/><circle cx="15" cy="23" r="2.3" fill="${SKIN}" ${st}/>
+      ${place(ic, 14, 13, 16 * k)}
+    </svg>`;
+  }
+  // Fante: giovane in piedi con berretto piumato che tiene il seme davanti a sé
+  return `<svg viewBox="0 0 60 90">
+    <rect x="23.5" y="62" width="5" height="22" fill="#2f3b52" ${st}/><rect x="31.5" y="62" width="5" height="22" fill="#2f3b52" ${st}/>
+    <path d="M21 84 H29 V87 H20 Z M31 84 H39 L40 87 H31 Z" fill="${INK}"/>
+    <path d="M21 32 H39 L42 65 H18 Z" fill="var(--sc)" ${st}/>
+    <path d="M30 32 V65" stroke="${GOLD}" stroke-width="1.6"/><path d="M19.5 52 H40.5" stroke="${GOLD}" stroke-width="2.4"/>
+    <path d="M22 36 Q16 46 19 56" fill="none" stroke="var(--sc)" stroke-width="4.5" stroke-linecap="round"/><circle cx="19.5" cy="57" r="2.2" fill="${SKIN}" ${st}/>
+    <circle cx="30" cy="22" r="7" fill="${SKIN}" ${st}/>
+    <path d="M23 22 Q22 15 30 14.5 Q38 15 37 22 Q35 18 30 18 Q25 18 23 22Z" fill="#6b3f1d"/>
+    <path d="M21 16 Q30 8 40 15 L38 17 Q30 13 22 18 Z" fill="var(--sc2)" ${st}/>
+    <path d="M38 14 Q46 6 50 9 Q44 10 40 16" fill="#efe6cf" ${st}/>
+    <circle cx="27.5" cy="22.5" r=".9" fill="${INK}"/><circle cx="32.5" cy="22.5" r=".9" fill="${INK}"/>
+    <path d="M38 36 Q42 40 40 44" fill="none" stroke="var(--sc)" stroke-width="4.5" stroke-linecap="round"/>
+    ${place(ic, 41, 43, 18 * k)}<circle cx="39" cy="46" r="2.2" fill="${SKIN}" ${st}/>
+  </svg>`;
+}
 function cardHTML(c, cls = '') {
   if (!c) return '';
-  return `<div class="card dk-${DECK} s${c.s} ${cls}" style="${suitStyle(c.s)}" data-id="${c.id}"><span class="cr tl">${RL(c.v)}</span><div class="pip">${suitIcon(c.s)}</div>${c.v >= 8 ? `<span class="fg">${NM(c.v)}</span>` : ''}<span class="cr br">${RL(c.v)}</span></div>`;
+  const small = cls.includes('xs');
+  const body = small
+    ? `<div class="pip">${suitIcon(c.s)}</div>`
+    : `<div class="art">${c.v >= 8 ? figureArt(c) : pipsArt(c)}</div>`;
+  return `<div class="card dk-${DECK} s${c.s} ${cls}" style="${suitStyle(c.s)}" data-id="${c.id}"><span class="cr tl">${RL(c.v)}</span>${body}<span class="cr br">${RL(c.v)}</span></div>`;
 }
 const backHTML = (cls = '') => `<div class="card back dk-${DECK} ${cls}"></div>`;
 const miniSuit = s => `<span class="ms dk-${DECK}" style="${suitStyle(s)}">${suitIcon(s)}</span>`;
